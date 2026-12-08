@@ -1,5 +1,6 @@
+# Keep the v2 API used by player.py; 2.2.11 is the latest stable 2.2.x release.
 Pyrogram==2.0.106
-py-tgcalls==2.2.9
+py-tgcalls==2.2.11
 yt-dlp
 python-dotenv
 TgCrypto

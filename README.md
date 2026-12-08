@@ -13,7 +13,7 @@ A Telegram group voice-chat music bot starter built with Pyrogram, PyTgCalls, yt
 ## Important
 A Telegram bot account cannot itself stream audio into a group voice chat. At least one assistant **user account** session is required. Add that assistant to the group and grant it permission to manage video chats. The bot should be added so it can send command replies. **Start a group voice chat before using `/play`**; this starter does not create or schedule the voice chat automatically.
 
-Use a Linux VPS/server for persistent playback. The dependency pin uses the PyTgCalls 2.2.11 API family that this code is written for; do not upgrade to PyTgCalls 3.x/4.x without updating and testing the player implementation. Termux on Android may encounter native-library compatibility issues and Android background-process restrictions. This repository has not been tested on your specific host yet.
+Use a Linux VPS/server for persistent playback. The code is pinned to the PyTgCalls 2.2.x API family (2.2.11). Newer stable PyTgCalls 3.x releases exist, but this starter has not been migrated or tested against their API; do not upgrade the dependency without updating and testing the player implementation. Termux on Android may encounter native-library compatibility issues and Android background-process restrictions. This repository has not been tested on your specific host yet.
 
 ## Install on Ubuntu/Debian
 

@@ -11,9 +11,9 @@ A Telegram group voice-chat music bot starter built with Pyrogram, PyTgCalls, yt
 - Optional sudo broadcast command
 
 ## Important
-A Telegram bot account cannot itself stream audio into a group voice chat. At least one assistant **user account** session is required. Add that assistant to the group and grant it permission to manage video chats. The bot should be added so it can send command replies.
+A Telegram bot account cannot itself stream audio into a group voice chat. At least one assistant **user account** session is required. Add that assistant to the group and grant it permission to manage video chats. The bot should be added so it can send command replies. **Start a group voice chat before using `/play`**; this starter does not create or schedule the voice chat automatically.
 
-Use a Linux VPS/server for persistent playback. Termux on Android may encounter native-library compatibility issues and Android background-process restrictions. This repository has not been tested on your specific host yet.
+Use a Linux VPS/server for persistent playback. The dependency pin uses the PyTgCalls 2.2.11 API family that this code is written for; do not upgrade to PyTgCalls 3.x/4.x without updating and testing the player implementation. Termux on Android may encounter native-library compatibility issues and Android background-process restrictions. This repository has not been tested on your specific host yet.
 
 ## Install on Ubuntu/Debian
 
@@ -65,6 +65,9 @@ Playback commands require the sender to be a group administrator or configured s
 yt-dlp can often access public media without cookies. Some videos may require authentication or additional verification. Cookies are not required by default; if used, keep the cookie file private and out of Git.
 
 ## Notes
-- Install and test FFmpeg on the host.
+- Install and test FFmpeg on the host (`ffmpeg -version`). yt-dlp uses FFmpeg for MP3 post-processing.
+- The current queue is in memory only; pending tracks are lost if the process restarts.
+- Assistant sessions are assigned to chats in rotation. They are not a high-availability failover system.
+- Pyrogram 2.0.106 is archived upstream; consider a planned migration to a maintained MTProto client after validating compatibility with the chosen PyTgCalls version.
 - Respect copyright and the terms of the media services you use.
 - This is a starter implementation, not a guarantee of production readiness. Validate dependency compatibility and voice-chat playback on your deployment server before running it continuously.

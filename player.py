@@ -50,6 +50,10 @@ class MusicPlayer:
 
     async def play_next(self, chat_id: int, ended: bool = False):
         async with self.locks[chat_id]:
+            # Concurrent /play requests can both reach this method before the
+            # first stream starts. Never replace a stream unless it has ended.
+            if not ended and chat_id in self.current:
+                return
             if ended:
                 old = self.current.pop(chat_id, None)
                 if old:
